@@ -1,0 +1,11 @@
+Linux-6.18.57-x86_64-with-glibc2.41
+Python 3.13.5 Tk 8.6
+ChatGPT execution environment; Xvfb; dialog call captured (not rendered).
+Command: xvfb-run -a python test_gui.py
+cell / 파일명순: [('biology.txt', 2), ('programming.txt', 1)]; 검색 결과 2건 / 이력 저장 완료 PASS
+cell / 일치도순: [('biology.txt', 2), ('programming.txt', 1)]; 검색 결과 2건 / 이력 저장 완료 PASS
+cell / 최신순: [('programming.txt', 1), ('biology.txt', 2)]; 검색 결과 2건 / 이력 저장 완료 PASS
+zzz / 일치도순: []; 검색 결과 0건 / 이력 저장 완료 PASS
+공백 검색어: 오류 / 빈 검색어; 이력 불변 PASS
+JSON: 정상 4회 누적, 오류 시 추가 저장 없음 PASS
+GUI integration: OK

@@ -23,3 +23,15 @@ Python 3.8 이상 (표준 라이브러리만 사용). ZIP 압축 해제 후 해�
 | 채점 피드백에 따라 수정 | 누적 저장 검사, 의존성 안내, 보고서 보완 | 추가 검사는 ChatGPT가 실행; 학생 재검토 필요 |
 
 GitHub: https://github.com/ljymoon12050474-stack/Personal-Search
+
+
+## GUI 실행 증빙 및 통합 검사
+- 학생 Windows 실행 기록(보고서 그림 1–9): sample_data에서 cell / 일치도순 → biology.txt 2회, programming.txt 1회. programming.txt 수정 후 cell / 최신순 → programming.txt 1회, biology.txt 2회. zzz → 0건, 공백 검색어 → 오류 팝업. JSON 저장 확인.
+- `python test_gui.py` (그래픽 환경 필요; Linux에서는 `xvfb-run -a python test_gui.py`): 임시 복사본에서 실제 Tkinter 검색 버튼을 호출하고 결과 표, 상태 문구, 오류 호출 및 JSON 누적을 검사한다. 기존 파일은 변경하지 않는다.
+- ChatGPT 환경(Linux, Python 3.13.5, Tk 8.6)에서 실행한 결과: GUI 통합 검사 전체 PASS. `gui_test_results.txt` 참조. 오류 대화상자는 실제 표시 대신 호출 인자를 검사한다. `python test_search.py` 재실행도 Ran 2 tests / OK. 학생의 새 자동 검사 직접 실행은 미기록 상태이다.
+- 추가 파일: test_gui.py, gui_test_results.txt, github_record.txt. 핵심 검색 프로그램과 GUI 구현은 기존과 동일하다.
+- 실제 입력 오류 메시지: 빈 검색어 / 존재하지 않는 폴더 / 지원하지 않는 정렬 방식. 입력 검사가 저장보다 먼저 실행되므로 실패 시 이력이 추가되지 않는다.
+
+## 저장소 활용 기록
+- 공개 저장소: https://github.com/ljymoon12050474-stack/Personal-Search (main)
+- 2026-11-30 ChatGPT 공개 페이지 조회에서 2개 커밋과 기존 소스, README, 검사 자료, sample_data 폴더를 확인하였다. 조회 기록은 github_record.txt 참조. 최종 ZIP의 신규 자료가 저장소에 반영되었는지는 별도로 확인해야 한다.
