@@ -1,0 +1,26 @@
+import unittest, tempfile, os, json
+from pathlib import Path
+import before, after, extended
+
+class SearchTests(unittest.TestCase):
+    def test_comparison(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            base=Path(tmp); docs=base/'docs'; docs.mkdir(); empty=base/'empty'; empty.mkdir()
+            for name,content,stamp in [('biology.txt','cell DNA cell',100),('programming.txt','python cell',200),('physics.txt','energy force',300)]:
+                p=docs/name; p.write_text(content); os.utime(p,(stamp,stamp))
+            cases=[('정상',docs,'cell','relevance',[('biology.txt',2),('programming.txt',1)]),('파일명',docs,'cell','name',[('biology.txt',2),('programming.txt',1)]),('대문자',docs,'CELL','relevance',[('biology.txt',2),('programming.txt',1)]),('결과 없음',docs,'zzz','name',[]),('빈 폴더',empty,'cell','name',[]),('빈 검색어',docs,' ','name','빈 검색어'),('잘못된 경로',base/'missing','cell','name','존재하지 않는 폴더'),('잘못된 정렬',docs,'cell','bad','지원하지 않는 정렬 방식'),('최신순',docs,'cell','recent',[('programming.txt',1),('biology.txt',2)])]
+            for label,folder,key,mode,expected in cases:
+                records=[]
+                for mod in (before,after,extended):
+                    with self.subTest(case=label,version=mod.__name__):
+                        h=base/(mod.__name__+'.json'); h.write_text('[]'); initial=h.read_bytes()
+                        exp='지원하지 않는 정렬 방식' if mode=='recent' and mod!=extended else expected
+                        if isinstance(exp,str):
+                            with self.assertRaisesRegex(ValueError,exp): mod.run(folder,key,mode,h,'fixed')
+                            self.assertEqual(h.read_bytes(),initial); actual=exp
+                        else:
+                            result=mod.run(folder,key,mode,h,'fixed'); actual=[(r['name'],r['count']) for r in result]; self.assertEqual(actual,exp)
+                            self.assertEqual(json.loads(h.read_text()),[dict(keyword=key,mode=mode,results=result,time='fixed')])
+                        records.append(h.read_bytes()); print(label,mod.__name__,'예상:',exp,'실제:',actual,'PASS',flush=True)
+                if mode!='recent': self.assertEqual(records[0],records[1]); self.assertEqual(records[1],records[2])
+if __name__=='__main__': unittest.main()
