@@ -23,4 +23,35 @@ class SearchTests(unittest.TestCase):
                             self.assertEqual(json.loads(h.read_text()),[dict(keyword=key,mode=mode,results=result,time='fixed')])
                         records.append(h.read_bytes()); print(label,mod.__name__,'예상:',exp,'실제:',actual,'PASS',flush=True)
                 if mode!='recent': self.assertEqual(records[0],records[1]); self.assertEqual(records[1],records[2])
+    def test_history(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            docs = base / 'docs'; docs.mkdir()
+            for name, body, stamp in [('biology.txt','cell cell',100),('programming.txt','cell',200)]:
+                p = docs / name; p.write_text(body, encoding='utf-8'); os.utime(p,(stamp,stamp))
+            b = dict(name='biology.txt',count=2,mtime=100.0)
+            p = dict(name='programming.txt',count=1,mtime=200.0)
+            histories = []
+            for mod in (before, after, extended):
+                h = base / (mod.__name__ + '.json')
+                expected = []
+                for key, mode, rows in [('cell','relevance',[b,p]),('zzz','name',[])]:
+                    self.assertEqual(mod.run(docs,key,mode,h,'fixed'),rows)
+                    expected.append(dict(keyword=key,mode=mode,results=rows,time='fixed'))
+                    self.assertEqual(json.loads(h.read_text()),expected)
+                    print(mod.__name__, '누적 저장 예상/실제 일치:', json.dumps(expected,ensure_ascii=False),flush=True)
+                initial = h.read_bytes()
+                with self.assertRaisesRegex(ValueError,'빈 검색어'):
+                    mod.run(docs,' ','name',h,'fixed')
+                self.assertEqual(h.read_bytes(),initial)
+                print(mod.__name__,'기존 이력 오류 후 불변 PASS',flush=True)
+                histories.append(initial)
+                if mod is extended:
+                    self.assertEqual(mod.run(docs,'cell','recent',h,'fixed'),[p,b])
+                    expected.append(dict(keyword='cell',mode='recent',results=[p,b],time='fixed'))
+                    self.assertEqual(json.loads(h.read_text()),expected)
+                    print('extended 최신순 누적 저장 예상/실제 일치:',json.dumps(expected,ensure_ascii=False),flush=True)
+            self.assertEqual(histories[0],histories[1]); self.assertEqual(histories[1],histories[2])
+
 if __name__=='__main__': unittest.main()
+

@@ -1,3 +1,6 @@
+Python 3.13.5
+Linux
+Command: python test_search.py
 정상 before 예상: [('biology.txt', 2), ('programming.txt', 1)] 실제: [('biology.txt', 2), ('programming.txt', 1)] PASS
 정상 after 예상: [('biology.txt', 2), ('programming.txt', 1)] 실제: [('biology.txt', 2), ('programming.txt', 1)] PASS
 정상 extended 예상: [('biology.txt', 2), ('programming.txt', 1)] 실제: [('biology.txt', 2), ('programming.txt', 1)] PASS
@@ -25,8 +28,18 @@
 최신순 before 예상: 지원하지 않는 정렬 방식 실제: 지원하지 않는 정렬 방식 PASS
 최신순 after 예상: 지원하지 않는 정렬 방식 실제: 지원하지 않는 정렬 방식 PASS
 최신순 extended 예상: [('programming.txt', 1), ('biology.txt', 2)] 실제: [('programming.txt', 1), ('biology.txt', 2)] PASS
+.before 누적 저장 예상/실제 일치: [{"keyword": "cell", "mode": "relevance", "results": [{"name": "biology.txt", "count": 2, "mtime": 100.0}, {"name": "programming.txt", "count": 1, "mtime": 200.0}], "time": "fixed"}]
+before 누적 저장 예상/실제 일치: [{"keyword": "cell", "mode": "relevance", "results": [{"name": "biology.txt", "count": 2, "mtime": 100.0}, {"name": "programming.txt", "count": 1, "mtime": 200.0}], "time": "fixed"}, {"keyword": "zzz", "mode": "name", "results": [], "time": "fixed"}]
+before 기존 이력 오류 후 불변 PASS
+after 누적 저장 예상/실제 일치: [{"keyword": "cell", "mode": "relevance", "results": [{"name": "biology.txt", "count": 2, "mtime": 100.0}, {"name": "programming.txt", "count": 1, "mtime": 200.0}], "time": "fixed"}]
+after 누적 저장 예상/실제 일치: [{"keyword": "cell", "mode": "relevance", "results": [{"name": "biology.txt", "count": 2, "mtime": 100.0}, {"name": "programming.txt", "count": 1, "mtime": 200.0}], "time": "fixed"}, {"keyword": "zzz", "mode": "name", "results": [], "time": "fixed"}]
+after 기존 이력 오류 후 불변 PASS
+extended 누적 저장 예상/실제 일치: [{"keyword": "cell", "mode": "relevance", "results": [{"name": "biology.txt", "count": 2, "mtime": 100.0}, {"name": "programming.txt", "count": 1, "mtime": 200.0}], "time": "fixed"}]
+extended 누적 저장 예상/실제 일치: [{"keyword": "cell", "mode": "relevance", "results": [{"name": "biology.txt", "count": 2, "mtime": 100.0}, {"name": "programming.txt", "count": 1, "mtime": 200.0}], "time": "fixed"}, {"keyword": "zzz", "mode": "name", "results": [], "time": "fixed"}]
+extended 기존 이력 오류 후 불변 PASS
+extended 최신순 누적 저장 예상/실제 일치: [{"keyword": "cell", "mode": "relevance", "results": [{"name": "biology.txt", "count": 2, "mtime": 100.0}, {"name": "programming.txt", "count": 1, "mtime": 200.0}], "time": "fixed"}, {"keyword": "zzz", "mode": "name", "results": [], "time": "fixed"}, {"keyword": "cell", "mode": "recent", "results": [{"name": "programming.txt", "count": 1, "mtime": 200.0}, {"name": "biology.txt", "count": 2, "mtime": 100.0}], "time": "fixed"}]
 .
 ----------------------------------------------------------------------
-Ran 1 test in 0.012s
+Ran 2 tests in 0.018s
 
 OK
