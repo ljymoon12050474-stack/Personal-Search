@@ -1,3 +1,4 @@
+ChatGPT execution environment (not student Windows rerun)
 Python 3.13.5
 Linux
 Command: python test_search.py
@@ -40,6 +41,6 @@ extended 기존 이력 오류 후 불변 PASS
 extended 최신순 누적 저장 예상/실제 일치: [{"keyword": "cell", "mode": "relevance", "results": [{"name": "biology.txt", "count": 2, "mtime": 100.0}, {"name": "programming.txt", "count": 1, "mtime": 200.0}], "time": "fixed"}, {"keyword": "zzz", "mode": "name", "results": [], "time": "fixed"}, {"keyword": "cell", "mode": "recent", "results": [{"name": "programming.txt", "count": 1, "mtime": 200.0}, {"name": "biology.txt", "count": 2, "mtime": 100.0}], "time": "fixed"}]
 .
 ----------------------------------------------------------------------
-Ran 2 tests in 0.018s
+Ran 2 tests in 0.028s
 
 OK

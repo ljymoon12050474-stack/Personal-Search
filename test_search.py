@@ -16,11 +16,11 @@ class SearchTests(unittest.TestCase):
                         h=base/(mod.__name__+'.json'); h.write_text('[]'); initial=h.read_bytes()
                         exp='지원하지 않는 정렬 방식' if mode=='recent' and mod!=extended else expected
                         if isinstance(exp,str):
-                            with self.assertRaisesRegex(ValueError,exp): mod.run(folder,key,mode,h,'fixed')
-                            self.assertEqual(h.read_bytes(),initial); actual=exp
+                            with self.assertRaises(ValueError) as caught: mod.run(folder,key,mode,h,'fixed')
+                            actual=str(caught.exception); self.assertEqual(actual,exp); self.assertEqual(h.read_bytes(),initial)
                         else:
                             result=mod.run(folder,key,mode,h,'fixed'); actual=[(r['name'],r['count']) for r in result]; self.assertEqual(actual,exp)
-                            self.assertEqual(json.loads(h.read_text()),[dict(keyword=key,mode=mode,results=result,time='fixed')])
+                            expected_rows=[dict(name=n,count=c,mtime={'biology.txt':100.0,'programming.txt':200.0,'physics.txt':300.0}[n]) for n,c in exp]; self.assertEqual(result,expected_rows); self.assertEqual(json.loads(h.read_text()),[dict(keyword=key,mode=mode,results=expected_rows,time='fixed')])
                         records.append(h.read_bytes()); print(label,mod.__name__,'예상:',exp,'실제:',actual,'PASS',flush=True)
                 if mode!='recent': self.assertEqual(records[0],records[1]); self.assertEqual(records[1],records[2])
     def test_history(self):
@@ -41,8 +41,9 @@ class SearchTests(unittest.TestCase):
                     self.assertEqual(json.loads(h.read_text()),expected)
                     print(mod.__name__, '누적 저장 예상/실제 일치:', json.dumps(expected,ensure_ascii=False),flush=True)
                 initial = h.read_bytes()
-                with self.assertRaisesRegex(ValueError,'빈 검색어'):
+                with self.assertRaises(ValueError) as caught:
                     mod.run(docs,' ','name',h,'fixed')
+                self.assertEqual(str(caught.exception),'빈 검색어')
                 self.assertEqual(h.read_bytes(),initial)
                 print(mod.__name__,'기존 이력 오류 후 불변 PASS',flush=True)
                 histories.append(initial)

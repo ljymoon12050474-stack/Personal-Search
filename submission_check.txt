@@ -1,0 +1,28 @@
+최종 제출 구성 및 검증 기록 (ChatGPT 문서·압축 점검)
+PDF: 보고서.pdf
+PDF 규격: A4 (595.304 × 841.890 pt), 5쪽
+PDF 렌더링: 5개 페이지 확인, 기존 그림 1–9 및 학생 최종 실행 그림 10–11
+PDF SHA-256: c482214d7370e5ce778784c21fa0e1f13b9bf69cae0cd8b7c0fcbd57e8367b52
+ZIP 구성: 아래 18개 파일과 이 점검 기록 1개 (총 19개).
+파일 경로 | 크기(bytes)
+README.md | 6624
+after.py | 1031
+app.py | 1725
+before.py | 486
+common.py | 1329
+evidence/windows_gui.png | 498596
+evidence/windows_search.png | 538568
+extended.py | 368
+github_record.txt | 530
+gui_test_results.txt | 689
+requirements.txt | 63
+sample_data/biology.txt | 14
+sample_data/physics.txt | 13
+sample_data/programming.txt | 13
+student_test_results.txt | 1221
+test_gui.py | 2820
+test_results.txt | 5006
+test_search.py | 4666
+검사: ChatGPT 선행 실행 및 학생 Windows 재실행 모두 성공. 학생 화면 결과: Ran 2 tests in 0.495s / OK; GUI integration: OK.
+학생 재실행 증빙: student_test_results.txt 및 evidence/의 원본 캡처 2장.
+ZIP 확인 방법: python -m zipfile -t Personal_Search.zip

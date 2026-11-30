@@ -1,0 +1,22 @@
+학생 Windows CMD 최종 재실행 증빙 (2026-11-30)
+출처: 학생이 제공한 원본 캡처 evidence/windows_search.png, evidence/windows_gui.png.
+아래는 화면에서 확인되는 결과 요약이며 전체 터미널 로그의 원문은 아니다.
+
+자동 검색 검사 (test_search.py)
+before / after / extended: 누적 저장 예상/실제 일치
+before / after / extended: 기존 이력 오류 후 불변 PASS
+extended: 최신순 누적 저장 예상/실제 일치
+Ran 2 tests in 0.495s
+OK
+
+GUI 통합 검사 (python test_gui.py)
+cell / 파일명순: biology.txt 2, programming.txt 1; 검색 결과 2건 / 이력 저장 완료 PASS
+cell / 일치도순: biology.txt 2, programming.txt 1; 검색 결과 2건 / 이력 저장 완료 PASS
+cell / 최신순: programming.txt 1, biology.txt 2; 검색 결과 2건 / 이력 저장 완료 PASS
+zzz / 일치도순: []; 검색 결과 0건 / 이력 저장 완료 PASS
+공백 검색어: 오류 / 빈 검색어; 이력 불변 PASS
+JSON: 정상 4회 누적, 오류 시 추가 저장 없음 PASS
+GUI integration: OK
+
+학생 환경의 Python 세부 버전은 캡처에 표시되지 않았다.
+AI 환경에서 생성한 test_results.txt 및 gui_test_results.txt와 구분한다.
